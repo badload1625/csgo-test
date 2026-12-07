@@ -1,0 +1,51 @@
+===== PROJE YAPISI =====
+
+csgo_internal/
+├── loader/
+│   ├── loader.cpp       ← loader projesi
+│   └── CMakeLists.txt
+└── cheat/
+    ├── dllmain.cpp      ← DLL entry point
+    ├── CMakeLists.txt
+    └── core/
+        ├── cheat.hpp
+        ├── cheat.cpp    ← ana loop, entity iteration
+        ├── interfaces.hpp
+        ├── offsets.hpp  ← hazedumper'dan offset'ler
+        └── entities.hpp ← CBaseEntity wrapper
+
+===== DERLEME (Visual Studio / MSVC) =====
+
+1. Visual Studio 2022 aç
+2. "Open a local folder" → loader/ klasörünü aç → CMake otomatik tanır → Build
+3. Aynısını cheat/ klasörü için yap → cheat.dll çıkar
+
+Output klasörü genelde: build/Debug/ veya out/build/x64-Debug/
+
+===== KULLANIM =====
+
+1. loader.exe ve cheat.dll'i AYNI klasöre koy
+   Örnek: C:\csgo_tools\loader.exe
+          C:\csgo_tools\cheat.dll
+
+2. loader.exe'yi YÖNETİCİ OLARAK çalıştır
+   (sağ tık → Yönetici olarak çalıştır)
+
+3. CS:GO'yu aç — loader otomatik inject eder (3 sn bekler, sonra inject)
+
+4. F9 → cheat'i unload et
+
+===== OFFSET GÜNCELLEME =====
+
+CS:GO güncellenince offset'ler değişir.
+cheat/core/offsets.hpp içindeki değerleri güncelle:
+  - https://github.com/nicowillis/hazedumper  (otomatik dump)
+  - hazedumper output dosyasından dwLocalPlayer, dwEntityList vs. al, yapıştır
+
+===== SONRAKI ADIMLAR =====
+
+Temel iskelet çalışıyor. Üzerine eklenecekler:
+  - ImGui D3D9 hook → menü
+  - World-to-screen → ESP çizgisi / kutu
+  - Triggerbot → crosshair entity üstündeyse ateş
+  - Bhop → yer tespiti + space spam

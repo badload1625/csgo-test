@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(loader)
+set(CMAKE_CXX_STANDARD 20)
+add_executable(loader loader.cpp)
+target_compile_options(loader PRIVATE /W3)
